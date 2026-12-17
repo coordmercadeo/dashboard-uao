@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>UAO | Análisis de perfiles - Community Manager</title>
+<style>
+:root {
+  --uao-red:#E31B23;
+  --uao-red-dark:#B80F18;
+  --ink:#191919;
+  --muted:#6B7280;
+  --line:#E5E7EB;
+  --soft:#F7F7F8;
+  --good:#16794B;
+  --warn:#9A6700;
+  --bad:#B42318;
+  --white:#FFFFFF;
+  --shadow:0 10px 30px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:#F3F4F6;color:var(--ink)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1280px;margin:auto;padding:14px 22px;display:flex;align-items:center;gap:18px}
+.logo{width:125px;height:auto}
+.brand-block{flex:1}
+.brand-block h1{font-size:20px;margin:0 0 3px;font-weight:800}
+.brand-block p{font-size:12px;color:var(--muted);margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:1px solid var(--line);background:#fff;padding:9px 12px;border-radius:10px;cursor:pointer;font-weight:700;color:#333}
+button:hover{border-color:#C7CBD1}
+button.primary{background:var(--uao-red);color:#fff;border-color:var(--uao-red)}
+main{max-width:1280px;margin:0 auto;padding:22px}
+.hero{background:linear-gradient(135deg,#fff 0%,#fff 66%,#FFF1F2 100%);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow)}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:var(--uao-red)}
+.hero-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:26px;align-items:center}
+.hero h2{font-size:36px;line-height:1.05;margin:8px 0 12px}
+.hero p{color:#4B5563;line-height:1.55;margin:0}
+.focus-box{background:#111827;color:#fff;border-radius:18px;padding:18px}
+.focus-box h3{margin:0 0 8px;font-size:14px}
+.focus-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.focus-switch button{background:#1F2937;color:#D1D5DB;border:1px solid #374151}
+.focus-switch button.active{background:var(--uao-red);color:#fff;border-color:var(--uao-red)}
+.note{font-size:12px;color:#9CA3AF;margin-top:10px;line-height:1.4}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 14px}
+.tab{padding:10px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:800;font-size:13px;cursor:pointer}
+.tab.active{background:#111827;color:#fff;border-color:#111827}
+.panel{display:none}
+.panel.active{display:block}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 4px 18px rgba(15,23,42,.04)}
+.card h3{margin:0 0 6px;font-size:17px}
+.card h4{margin:14px 0 6px}
+.muted{color:var(--muted)}
+.score-card{position:relative;overflow:hidden}
+.score-card:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#FFF1F2;right:-30px;top:-35px}
+.name{font-size:20px;font-weight:900;margin-bottom:4px}
+.score{font-size:48px;font-weight:900;letter-spacing:-.04em;line-height:1;color:#111827}
+.score small{font-size:16px;color:var(--muted);font-weight:800}
+.rank{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 9px;font-size:12px;font-weight:800;margin:10px 0}
+.rank.top{background:#ECFDF3;color:var(--good)}
+.rank.alt{background:#FFF7ED;color:#9A3412}
+.progress{height:10px;background:#EEF0F3;border-radius:999px;overflow:hidden;margin-top:8px}
+.progress > span{display:block;height:100%;background:linear-gradient(90deg,var(--uao-red),#F04B51);border-radius:999px}
+.summary-box{border-left:4px solid var(--uao-red);padding:12px 14px;background:#FFF7F7;border-radius:10px;margin-top:12px;line-height:1.5}
+.metric{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #F0F1F2}
+.metric:last-child{border-bottom:0}
+.metric strong{font-size:13px}
+.metric .v{font-weight:900}
+.badge{display:inline-block;padding:5px 8px;border-radius:999px;background:#F3F4F6;font-size:11px;font-weight:800;margin:3px 3px 3px 0}
+.badge.red{background:#FFF1F2;color:#B42318}
+.badge.green{background:#ECFDF3;color:#16794B}
+.badge.gold{background:#FFF8E6;color:#8A5A00}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;background:#fff;min-width:760px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:13px}
+th{background:#F9FAFB;color:#4B5563;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.num{text-align:center;font-weight:900}
+.bar-row{display:grid;grid-template-columns:220px 1fr 56px 1fr 56px;align-items:center;gap:10px;padding:8px 0}
+.mini-bar{height:9px;background:#EEF0F3;border-radius:999px;overflow:hidden}
+.mini-bar span{display:block;height:100%;border-radius:999px}
+.daniella{background:#111827}
+.maria{background:var(--uao-red)}
+.legend{display:flex;gap:14px;align-items:center;font-size:12px;color:var(--muted);margin:8px 0 12px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+.list{margin:8px 0 0;padding-left:18px}
+.list li{margin:7px 0;line-height:1.45}
+.alert{padding:12px 14px;border-radius:12px;margin:10px 0;font-size:13px;line-height:1.45}
+.alert.good{background:#ECFDF3;color:#14532D}
+.alert.warn{background:#FFF8E6;color:#6B4A00}
+.alert.neutral{background:#F3F4F6;color:#374151}
+.question{padding:13px 0;border-bottom:1px solid var(--line)}
+.question:last-child{border-bottom:0}
+.question b{display:block;margin-bottom:4px}
+.question small{color:var(--muted);line-height:1.4}
+.kicker{font-size:11px;color:var(--uao-red);font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+.rubric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.rubric{background:#F9FAFB;border:1px solid var(--line);border-radius:12px;padding:12px}
+.rubric b{font-size:12px;display:block;margin-bottom:4px}
+.rubric span{font-size:11px;color:var(--muted)}
+footer{max-width:1280px;margin:0 auto;padding:8px 22px 28px;color:#6B7280;font-size:11px;line-height:1.5}
+.canvas-wrap{display:flex;justify-content:center}
+canvas{max-width:520px;width:100%;height:auto}
+@media(max-width:900px){
+  .hero-grid,.grid-2,.grid-3{grid-template-columns:1fr}
+  .hero h2{font-size:30px}
+  .bar-row{grid-template-columns:1fr}
+  .bar-row .label{font-weight:800}
+  .rubric-grid{grid-template-columns:1fr 1fr}
+  .actions{display:none}
+}
+@media(max-width:600px){
+  main{padding:14px}
+  .header-inner{padding:10px 14px}
+  .logo{width:92px}
+  .brand-block h1{font-size:15px}
+  .hero{padding:18px}
+  .hero h2{font-size:27px}
+  .focus-switch{grid-template-columns:1fr}
+  .rubric-grid{grid-template-columns:1fr}
+}
+@media print{
+  header{position:static}
+  .actions,.tabs,.focus-switch{display:none!important}
+  .panel{display:block!important;page-break-inside:avoid}
+  body{background:#fff}
+  .card,.hero{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <img class="logo" src="data:image/png;base64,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" alt="Logo UAO">
+    <div class="brand-block">
+      <h1>Evaluación de perfiles · Community Manager</h1>
+      <p>Línea de negocio UAO · Matriz comparativa para entrevista y selección</p>
+    </div>
+    <div class="actions">
+      <button onclick="window.print()">Imprimir / PDF</button>
+      <button class="primary" onclick="showTab('entrevista')">Ir a entrevista</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Selección basada en evidencia</div>
+      <h2>Dos perfiles fuertes, con ventajas distintas según el alcance real del cargo.</h2>
+      <p>El tablero diferencia entre un <b>Community Manager de ejecución diaria</b> y un perfil con mayor peso <b>estratégico/institucional</b>. La recomendación cambia al modificar la ponderación, lo que permite tomar una decisión coherente con lo que realmente necesita la UAO.</p>
+      <div class="summary-box" id="heroRecommendation"></div>
+    </div>
+    <div class="focus-box">
+      <h3>Escenario de evaluación</h3>
+      <div class="focus-switch">
+        <button id="btn-operativo" class="active" onclick="setFocus('operativo')">CM operativo</button>
+        <button id="btn-estrategico" onclick="setFocus('estrategico')">Estratégico / institucional</button>
+      </div>
+      <div class="note">Los puntajes no sustituyen entrevista, prueba práctica ni verificación de referencias. Solo ordenan la evidencia disponible en las hojas de vida.</div>
+    </div>
+  </div>
+</section>
+
+<div class="tabs">
+  <div class="tab active" data-tab="resumen" onclick="showTab('resumen')">Resumen ejecutivo</div>
+  <div class="tab" data-tab="comparativo" onclick="showTab('comparativo')">Comparativo</div>
+  <div class="tab" data-tab="daniella" onclick="showTab('daniella')">Daniella Chico</div>
+  <div class="tab" data-tab="maria" onclick="showTab('maria')">María del Mar Valencia</div>
+  <div class="tab" data-tab="entrevista" onclick="showTab('entrevista')">Entrevista</div>
+</div>
+
+<section id="resumen" class="panel active">
+  <div class="grid-2">
+    <div class="card score-card">
+      <div class="name">María del Mar Valencia</div>
+      <div class="muted">Mercadeo y Negocios Internacionales · Esp. Diseño Publicitario en Contenidos Digitales</div>
+      <div style="margin-top:16px" class="score" id="score-maria">91.4<small>/100</small></div>
+      <div id="rank-maria" class="rank top">Prioridad 1 · ajuste al escenario</div>
+      <div class="progress"><span id="progress-maria" style="width:91.4%"></span></div>
+      <div class="alert good" id="summary-maria">Mayor evidencia de operación cotidiana de redes, calendarios, piezas, UGC, optimización de contenidos y herramientas como Canva/CapCut.</div>
+    </div>
+    <div class="card score-card">
+      <div class="name">Daniella María Chico</div>
+      <div class="muted">Comunicación Social y Periodismo · Esp. Gerencia de Marketing Estratégico en curso</div>
+      <div style="margin-top:16px" class="score" id="score-daniella">89.0<small>/100</small></div>
+      <div id="rank-daniella" class="rank alt">Prioridad 2 · candidata fuerte</div>
+      <div class="progress"><span id="progress-daniella" style="width:89%"></span></div>
+      <div class="alert neutral" id="summary-daniella">Muy buen nivel en comunicación institucional, educación, marca, relacionamiento y campañas omnicanal; conviene validar operación diaria y herramientas de producción.</div>
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-top:16px">
+    <div class="card">
+      <div class="kicker">Decisión sugerida</div>
+      <h3 id="decisionTitle">María del Mar para CM de ejecución</h3>
+      <p class="muted" id="decisionText">Para un cargo centrado en planeación de contenidos, publicación, adaptación de formatos, seguimiento de métricas, community care y respuesta ágil, María del Mar presenta el ajuste más directo.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Alternativa de alto valor</div>
+      <h3>Daniella para un alcance más institucional</h3>
+      <p class="muted">Si el cargo debe articular facultades, aliados, reputación, narrativa institucional, relaciones públicas y estrategia de marca, Daniella gana relevancia y puede ser la mejor elección.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Recomendación de proceso</div>
+      <h3>Entrevistar a ambas + prueba práctica</h3>
+      <p class="muted">La diferencia es lo suficientemente estrecha para que una prueba de 30–45 minutos sobre contenido, community care y lectura de métricas sea decisiva.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Mapa de fortalezas</h3>
+    <div class="legend"><span><i class="dot" style="background:#111827"></i>Daniella</span><span><i class="dot" style="background:#E31B23"></i>María del Mar</span></div>
+    <div id="bars"></div>
+  </div>
+</section>
+
+<section id="comparativo" class="panel">
+  <div class="grid-2">
+    <div class="card">
+      <h3>Radar de competencias</h3>
+      <div class="canvas-wrap"><canvas id="radar" width="560" height="460"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>Criterios y ponderación actual</h3>
+      <div id="weightList"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Comparación cualitativa</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Dimensión</th><th>Daniella María Chico</th><th>María del Mar Valencia</th><th>Lectura para UAO</th></tr></thead>
+        <tbody>
+          <tr><td><b>Experiencia directa como CM</b></td><td>Community Manager en Tecnocentro; monitoreo y contenido en Universidad del Valle.</td><td>Community Manager en Agencia Talk y Lala Lupe; además dos coordinaciones freelance de contenidos digitales.</td><td><b>Ventaja María</b> en evidencia explícita y reciente de operación de redes.</td></tr>
+          <tr><td><b>Contenido y storytelling</b></td><td>Producción, escritura y curaduría audiovisual; reseñas, contenidos sonoros y audiovisuales; storytelling.</td><td>Dirección creativa, piezas gráficas, audiovisuales y escritas; UGC; calendarios y conceptos.</td><td>Ambas son fuertes. María aporta herramientas operativas explícitas; Daniella, mayor base comunicacional.</td></tr>
+          <tr><td><b>Analítica / KPI</b></td><td>Informes de rendimiento, interpretación de métricas, KPIs y Ads.</td><td>Análisis de métricas, comportamiento de audiencia, KPI, tendencias y competencia.</td><td>Empate técnico; validar profundidad real con un caso de datos.</td></tr>
+          <tr><td><b>Educación e institucional</b></td><td>Experiencia laboral en Universidad del Valle y Tecnocentro cultural/formativo.</td><td>Formación universitaria y especialización en UAO, sin experiencia laboral explícita en educación superior.</td><td><b>Ventaja Daniella</b> para interlocución institucional y académica.</td></tr>
+          <tr><td><b>Pauta / ecosistema digital</b></td><td>Meta Ads + Google Ads; campañas omnicanal; tráfico y conversión.</td><td>Meta Ads, CRM, email marketing, SMS; campañas comerciales.</td><td>Daniella muestra mayor evidencia de paid media; María muestra mayor variedad de herramientas de contenido/CRM.</td></tr>
+          <tr><td><b>Gestión de actores</b></td><td>Liderazgo de equipos, proveedores, aliados públicos/privados y relaciones públicas.</td><td>Proveedores, negociación, equipos internos, Gestión Humana y coordinación de programas.</td><td>Ventaja leve Daniella en complejidad institucional; María tiene buen soporte de coordinación.</td></tr>
+          <tr><td><b>Orientación comercial</b></td><td>Marca, consumidor, tráfico, conversión y posicionamiento.</td><td>Producto, comercialización, propuestas de valor y oportunidades comerciales.</td><td>Ambas comprenden que el contenido debe apoyar objetivos de negocio.</td></tr>
+          <tr><td><b>Riesgo a validar</b></td><td>Ajuste entre su seniority/aspiración y un rol operativo; herramientas de edición no explicitadas.</td><td>Profundidad de community care, manejo de crisis y experiencia institucional; coexistencia de varios trabajos recientes.</td><td>Preguntas específicas incluidas en la sección de entrevista.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="daniella" class="panel">
+  <div class="grid-2">
+    <div class="card">
+      <div class="kicker">Fortalezas evidenciadas</div>
+      <h3>Daniella María Chico</h3>
+      <span class="badge green">Comunicación institucional</span>
+      <span class="badge green">Educación</span>
+      <span class="badge green">Meta + Google Ads</span>
+      <span class="badge green">Storytelling</span>
+      <span class="badge green">Proveedores y aliados</span>
+      <ul class="list">
+        <li>Experiencia en comunicación estratégica, branding y ejecución omnicanal.</li>
+        <li>Community Manager en un entorno cultural/formativo con producción, escritura, curaduría audiovisual y análisis de métricas.</li>
+        <li>Experiencia previa dentro de Universidad del Valle promoviendo oferta académica, eventos, movilidad y alianzas.</li>
+        <li>Ha manejado KPIs, Ads, relaciones públicas, eventos y comunicación interna/externa.</li>
+        <li>Perfil útil cuando el CM necesita comprender la complejidad de una universidad y articular múltiples públicos.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="kicker">Puntos por validar</div>
+      <h3>Entrevista focalizada</h3>
+      <div class="alert warn">La hoja de vida muestra un perfil que puede estar evolucionando hacia gestión de marca y coordinación. Se debe confirmar motivación real por un rol con alto componente operativo y de respuesta diaria.</div>
+      <ul class="list">
+        <li>Herramientas concretas de diseño/edición y velocidad de producción.</li>
+        <li>Manejo de bandejas, comentarios, mensajes, SLA de respuesta y escalamiento.</li>
+        <li>Casos de crisis/reputación digital y moderación de conversaciones sensibles.</li>
+        <li>Disponibilidad y expectativa salarial frente al rango del cargo.</li>
+        <li>Explicar la simultaneidad de algunos periodos laborales y el tipo de vinculación.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="maria" class="panel">
+  <div class="grid-2">
+    <div class="card">
+      <div class="kicker">Fortalezas evidenciadas</div>
+      <h3>María del Mar Valencia</h3>
+      <span class="badge green">Community Management</span>
+      <span class="badge green">Calendarios</span>
+      <span class="badge green">Canva + CapCut</span>
+      <span class="badge green">UGC</span>
+      <span class="badge green">CRM / Email / SMS</span>
+      <ul class="list">
+        <li>Dos experiencias explícitas como Community Manager y dos coordinaciones actuales de comunicación y contenidos digitales.</li>
+        <li>Planificación de calendarios, adaptación de mensajes por audiencia y producción de piezas gráficas, audiovisuales y escritas.</li>
+        <li>Experiencia con Instagram, UGC, métricas, tendencias, competencia y optimización de contenido.</li>
+        <li>Conoce Meta Ads, CRM, email marketing, Canva, CapCut, Excel e IA aplicada al marketing.</li>
+        <li>Formación profesional y de posgrado en la Universidad Autónoma de Occidente, lo que puede facilitar comprensión de marca y cultura institucional.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="kicker">Puntos por validar</div>
+      <h3>Entrevista focalizada</h3>
+      <div class="alert warn">La hoja de vida demuestra ejecución de contenidos, pero no deja suficientemente claro el nivel de community care, administración de crisis, respuesta a usuarios ni experiencia laboral dentro de educación superior.</div>
+      <ul class="list">
+        <li>Volumen real de cuentas, publicaciones y comunidades administradas simultáneamente.</li>
+        <li>Profundidad del uso de Meta Ads y CRM: ejecución directa vs. conocimiento general.</li>
+        <li>Manejo de comentarios difíciles, quejas, aspirantes, padres de familia y públicos institucionales.</li>
+        <li>Disponibilidad frente a sus dos coordinaciones freelance vigentes y posibles conflictos de tiempo.</li>
+        <li>Capacidad para sostener tono institucional sin perder agilidad, cercanía y lenguaje de redes.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="entrevista" class="panel">
+  <div class="card">
+    <div class="kicker">Preguntas comunes · usar con ambas</div>
+    <h3>Entrevista estructurada</h3>
+    <div class="grid-2">
+      <div>
+        <div class="question"><b>1. Cuéntame una comunidad que hayas gestionado de principio a fin.</b><small>Buscar: tamaño, objetivo, frecuencia, formatos, herramientas, resultados y qué decisiones tomó personalmente.</small></div>
+        <div class="question"><b>2. ¿Cómo construirías el calendario mensual para una línea de negocio universitaria?</b><small>Buscar: balance entre oferta académica, valor, testimonios, vida universitaria, eventos, conversión y contenido evergreen.</small></div>
+        <div class="question"><b>3. Un usuario escribe: “Nadie responde y solo les interesa cobrar”. ¿Qué haces?</b><small>Buscar: empatía, protocolo, traslado a canal privado, trazabilidad, escalamiento y cierre.</small></div>
+        <div class="question"><b>4. ¿Qué KPI usarías para diferenciar contenido de awareness, interacción y captación?</b><small>Buscar: alcance, retención, ER, CTR, conversaciones, leads, CPL y lectura contextual, no métricas aisladas.</small></div>
+        <div class="question"><b>5. Dame un ejemplo de una pieza que haya tenido bajo desempeño. ¿Qué cambiaste?</b><small>Buscar: hipótesis, lectura de datos, iteración y aprendizaje.</small></div>
+      </div>
+      <div>
+        <div class="question"><b>6. ¿Cómo adaptarías el mismo programa para TikTok, Instagram, Facebook y LinkedIn?</b><small>Buscar: lenguaje, formato, objetivo y audiencia por plataforma.</small></div>
+        <div class="question"><b>7. ¿Cómo trabajas con diseño, pauta, facultades y equipo comercial sin perder velocidad?</b><small>Buscar: brief, responsables, calendario, SLA, control de cambios y priorización.</small></div>
+        <div class="question"><b>8. ¿Cómo identificarías una tendencia que sí vale la pena usar para una universidad?</b><small>Buscar: pertinencia de marca, timing, riesgo reputacional, audiencia y capacidad de ejecución.</small></div>
+        <div class="question"><b>9. ¿Qué harías si un comentario negativo empieza a escalar orgánicamente?</b><small>Buscar: escucha, clasificación de riesgo, coordinación interna, respuesta, monitoreo y post-mortem.</small></div>
+        <div class="question"><b>10. ¿Qué automatizarías con IA y qué nunca delegarías completamente?</b><small>Buscar: productividad con criterio humano, revisión de tono, privacidad, factualidad y reputación.</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:16px">
+    <div class="card">
+      <div class="kicker">Preguntas específicas</div>
+      <h3>Para Daniella</h3>
+      <ol class="list">
+        <li>Tu experiencia reciente tiene componentes de gestora de marca y liderazgo. ¿Qué te motiva de volver a un rol de Community Manager con operación diaria?</li>
+        <li>Muéstranos cómo producirías un reel o carrusel desde el brief hasta la publicación. ¿Qué herramientas utilizas personalmente?</li>
+        <li>En Tecnocentro, ¿qué métricas reportabas y cuál fue una decisión concreta tomada a partir de ellas?</li>
+        <li>En Universidad del Valle, ¿cómo gestionabas solicitudes de diferentes dependencias cuando todas eran “urgentes”?</li>
+        <li>Cuéntanos una situación en la que una comunicación podía afectar reputación institucional. ¿Cómo la manejaste?</li>
+        <li>¿Qué parte de Meta Ads y Google Ads ejecutabas directamente y qué parte estaba en manos de terceros?</li>
+        <li>¿Cómo se organizaron los periodos laborales que aparecen superpuestos en tu trayectoria?</li>
+      </ol>
+    </div>
+    <div class="card">
+      <div class="kicker">Preguntas específicas</div>
+      <h3>Para María del Mar</h3>
+      <ol class="list">
+        <li>En Agencia Talk, ¿cuántas marcas manejabas al mismo tiempo y cuál era el volumen semanal de publicaciones?</li>
+        <li>¿Qué actividades de community care realizabas además de publicar: comentarios, DM, quejas, escalamiento, social listening?</li>
+        <li>Cuéntanos una campaña UGC que hayas gestionado: objetivo, selección de creadores/contenido, métricas y aprendizaje.</li>
+        <li>Tu hoja de vida menciona Meta Ads y CRM. ¿Qué tareas haces directamente dentro de esas plataformas?</li>
+        <li>¿Cómo traducirías un lenguaje académico complejo a contenido claro para un aspirante de 17 años sin perder rigor?</li>
+        <li>Actualmente tienes actividades freelance. ¿Cómo se compatibilizarían con la dedicación y horarios del cargo?</li>
+        <li>Como egresada de la UAO, ¿qué cambiarías de la forma en que una universidad conversa hoy en redes con estudiantes y aspirantes?</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="kicker">Prueba práctica sugerida · 30–45 minutos</div>
+    <h3>Caso UAO: lanzamiento de un programa</h3>
+    <p class="muted">Entregar a ambas el mismo brief de un programa académico y pedir cinco entregables. Evaluar el proceso, no solo el resultado visual.</p>
+    <div class="rubric-grid">
+      <div class="rubric"><b>1. Copy</b><span>Un caption para Instagram + CTA que conecte beneficio, diferenciador y acción.</span></div>
+      <div class="rubric"><b>2. Adaptación</b><span>Convertir la idea en Reel, Story y LinkedIn explicando qué cambia.</span></div>
+      <div class="rubric"><b>3. Community care</b><span>Responder a una pregunta positiva, una objeción de precio y una queja.</span></div>
+      <div class="rubric"><b>4. Analítica</b><span>Interpretar una mini tabla con alcance, ER, CTR, leads y CPL.</span></div>
+    </div>
+    <div class="rubric-grid" style="margin-top:10px">
+      <div class="rubric"><b>5. Priorización</b><span>Explicar qué publicaría primero y por qué ante una semana con múltiples solicitudes.</span></div>
+      <div class="rubric"><b>Criterio 30%</b><span>Claridad de estrategia y ajuste a audiencia.</span></div>
+      <div class="rubric"><b>Ejecución 40%</b><span>Calidad de copy, formatos, respuesta y agilidad.</span></div>
+      <div class="rubric"><b>Datos + criterio 30%</b><span>Lectura de métricas, aprendizaje y decisión.</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <b>Metodología:</b> análisis de evidencia declarada en las hojas de vida suministradas. No se consideraron edad, género, dirección, fotografía ni otros atributos personales no pertinentes. Los puntajes son orientativos y deben complementarse con entrevista estructurada, prueba práctica y referencias. Elaborado para proceso de selección UAO · diciembre de 2026.
+</footer>
+
+<script>
+const criteria = [
+  {name:"Community management / redes", short:"CM / redes", d:4.3, m:5.0},
+  {name:"Contenido, copy y audiovisual", short:"Contenido", d:4.5, m:4.8},
+  {name:"Métricas y optimización", short:"Analítica", d:4.4, m:4.4},
+  {name:"Herramientas digitales", short:"Herramientas", d:3.6, m:4.8},
+  {name:"Educación / comunicación institucional", short:"Institucional", d:5.0, m:3.5},
+  {name:"Campañas y pauta digital", short:"Pauta", d:4.8, m:4.0},
+  {name:"Coordinación / stakeholders", short:"Coordinación", d:4.8, m:4.4},
+  {name:"Estrategia, marca y negocio", short:"Estrategia", d:4.7, m:4.8}
+];
+const weights = {
+  operativo:[25,20,15,10,10,8,7,5],
+  estrategico:[10,15,10,5,20,5,15,20]
+};
+let focus="operativo";
+
+function weighted(candidate){
+  return criteria.reduce((s,c,i)=>s + weights[focus][i]*(candidate==="d"?c.d:c.m)/5,0);
+}
+
+function setFocus(f){
+  focus=f;
+  document.getElementById("btn-operativo").classList.toggle("active",f==="operativo");
+  document.getElementById("btn-estrategico").classList.toggle("active",f==="estrategico");
+  refresh();
+}
+
+function refresh(){
+  const ds=weighted("d"), ms=weighted("m");
+  document.getElementById("score-daniella").innerHTML=ds.toFixed(1)+'<small>/100</small>';
+  document.getElementById("score-maria").innerHTML=ms.toFixed(1)+'<small>/100</small>';
+  document.getElementById("progress-daniella").style.width=ds+"%";
+  document.getElementById("progress-maria").style.width=ms+"%";
+  const dTop=ds>ms;
+  const rd=document.getElementById("rank-daniella"), rm=document.getElementById("rank-maria");
+  rd.className="rank "+(dTop?"top":"alt"); rm.className="rank "+(!dTop?"top":"alt");
+  rd.textContent=dTop?"Prioridad 1 · ajuste al escenario":"Prioridad 2 · candidata fuerte";
+  rm.textContent=!dTop?"Prioridad 1 · ajuste al escenario":"Prioridad 2 · candidata fuerte";
+  if(focus==="operativo"){
+    document.getElementById("heroRecommendation").innerHTML="<b>Recomendación para un CM operativo:</b> priorizar a <b>María del Mar Valencia</b> por su mayor evidencia reciente de gestión directa de redes, calendarios, piezas y herramientas de contenido. Daniella debe continuar en proceso porque la diferencia es corta y su experiencia institucional puede ser decisiva.";
+    document.getElementById("decisionTitle").textContent="María del Mar para CM de ejecución";
+    document.getElementById("decisionText").textContent="Para un cargo centrado en planeación de contenidos, publicación, adaptación de formatos, seguimiento de métricas, community care y respuesta ágil, María del Mar presenta el ajuste más directo.";
+    document.getElementById("summary-maria").textContent="Mayor evidencia de operación cotidiana de redes, calendarios, piezas, UGC, optimización de contenidos y herramientas como Canva/CapCut.";
+    document.getElementById("summary-daniella").textContent="Muy buen nivel en comunicación institucional, educación, marca, relacionamiento y campañas omnicanal; conviene validar operación diaria y herramientas de producción.";
+  } else {
+    document.getElementById("heroRecommendation").innerHTML="<b>Recomendación para un alcance estratégico/institucional:</b> priorizar a <b>Daniella María Chico</b>. Su experiencia en Universidad del Valle, entornos formativos, relaciones públicas, aliados, marca y campañas omnicanal eleva su ajuste cuando el rol exige articulación institucional.";
+    document.getElementById("decisionTitle").textContent="Daniella para un CM estratégico/institucional";
+    document.getElementById("decisionText").textContent="Cuando el cargo integra reputación, coordinación con facultades, aliados, marca, públicos institucionales y narrativa académica, Daniella presenta el ajuste más completo.";
+    document.getElementById("summary-maria").textContent="Sigue siendo una candidata fuerte por su ejecución y herramientas, pero debe demostrar adaptación al entorno institucional y manejo de públicos universitarios complejos.";
+    document.getElementById("summary-daniella").textContent="La experiencia universitaria, comunicacional y de relacionamiento se vuelve un diferenciador mayor cuando el rol supera la ejecución diaria.";
+  }
+  renderBars(); renderWeights(); drawRadar();
+}
+
+function renderBars(){
+  const el=document.getElementById("bars");
+  el.innerHTML=criteria.map(c=>`
+    <div class="bar-row">
+      <div class="label">${c.name}</div>
+      <div class="mini-bar"><span class="daniella" style="width:${c.d/5*100}%"></span></div><div>${c.d.toFixed(1)}</div>
+      <div class="mini-bar"><span class="maria" style="width:${c.m/5*100}%"></span></div><div>${c.m.toFixed(1)}</div>
+    </div>`).join("");
+}
+
+function renderWeights(){
+  document.getElementById("weightList").innerHTML=criteria.map((c,i)=>`
+    <div class="metric"><strong>${c.name}</strong><span class="v">${weights[focus][i]}%</span></div>`).join("");
+}
+
+function drawRadar(){
+  const canvas=document.getElementById("radar");
+  if(!canvas) return;
+  const ctx=canvas.getContext("2d"), W=canvas.width, H=canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const cx=W/2, cy=H/2+5, R=155, n=criteria.length;
+  ctx.font="12px Segoe UI, Arial";
+  ctx.textAlign="center"; ctx.textBaseline="middle";
+  for(let level=1;level<=5;level++){
+    ctx.beginPath();
+    criteria.forEach((_,i)=>{
+      const a=-Math.PI/2+i*2*Math.PI/n, r=R*level/5;
+      const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;
+      i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+    });
+    ctx.closePath(); ctx.strokeStyle="#E5E7EB"; ctx.stroke();
+  }
+  criteria.forEach((c,i)=>{
+    const a=-Math.PI/2+i*2*Math.PI/n;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);
+    ctx.strokeStyle="#EEF0F3";ctx.stroke();
+    const tx=cx+Math.cos(a)*(R+42), ty=cy+Math.sin(a)*(R+35);
+    ctx.fillStyle="#4B5563";ctx.fillText(c.short,tx,ty);
+  });
+  function poly(key,stroke,fill){
+    ctx.beginPath();
+    criteria.forEach((c,i)=>{
+      const a=-Math.PI/2+i*2*Math.PI/n,r=R*c[key]/5;
+      const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;
+      i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+    });
+    ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();
+  }
+  poly("d","#111827","rgba(17,24,39,.10)");
+  poly("m","#E31B23","rgba(227,27,35,.10)");
+}
+
+function showTab(id){
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab===id));
+  if(id==="comparativo") setTimeout(drawRadar,30);
+  window.scrollTo({top:150,behavior:"smooth"});
+}
+refresh();
+</script>
+</body>
+</html>
